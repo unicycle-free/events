@@ -487,9 +487,22 @@ img { max-width: 100%; }
 .judgebox__title { font-size: 1.25rem; font-weight: 900; margin: 2px 0 8px !important; }
 .movie__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 
+/* ===== 閲覧についての注意 ===== */
+.notice-bar { background: #fff7e0; border-bottom: 2px solid var(--accent-2); color: var(--navy); text-align: center; padding: 10px 16px; font-size: .9rem; font-weight: 700; line-height: 1.6; }
+.notice-bar p { margin: 0; }
+.sp-only { display: none; }
+@media (max-width: 480px) { .sp-only { display: inline; } }
+
+.entry__sub { display: inline-block; margin-top: 4px; font-size: .92em; }
+
 </style>
 </head>
 <body>
+
+  <!-- ===== 閲覧についての注意 ===== -->
+  <div class="notice-bar" role="note">
+    <p>このアカウントのフォロワーのみ閲覧可能です。<br class="sp-only">共有は禁止です。</p>
+  </div>
 
   <!-- ===== HERO ===== -->
   <header class="hero">
@@ -580,7 +593,7 @@ img { max-width: 100%; }
           <tr><th>定員</th><td data-bind="capacity"></td></tr>
           <tr><th>参加費</th><td data-bind="fee"></td></tr>
           <tr><th>申込締切</th><td data-bind="deadlineLabel"></td></tr>
-          <tr><th>カテゴリー</th><td>学年ではなく<strong>年齢ごと</strong>に分けます。<br>低い年齢のカテゴリーから技を披露します。</td></tr>
+          <tr><th>カテゴリー</th><td>学年ではなく<strong>年齢ごと</strong>に分けます。<br>低学年から競技を開始します。</td></tr>
           <tr><th>決勝</th><td>年齢別の上位の方と大人が混ざって競技します。</td></tr>
         </table>
       </div>
@@ -629,7 +642,7 @@ img { max-width: 100%; }
           <li>写真・動画の撮影とSNSへの掲載は可能です。ほかの参加者や施設利用者が写り込まないよう、周りへの配慮をお願いします。</li>
         </ul>
 
-        <h3 class="subheading">会場利用のお願い</h3>
+        <h3 class="subheading" id="venue-rules">会場利用のお願い</h3>
         <p class="note-lead">今後も定期的に開催できるよう、施設をきれいに使うことにご協力ください。</p>
         <ul class="list">
           <li>次の団体の利用があるため、終了後は速やかにご退出ください（<strong>16:45完全撤収</strong>）。</li>
@@ -659,11 +672,13 @@ img { max-width: 100%; }
       <div class="container">
         <h2 class="heading heading--light"><span class="heading__en">ENTRY</span>お申し込み</h2>
         <div class="entry">
-          <p class="entry__lead">下のフォームから<strong>チームごと</strong>にお申し込みください。</p>
+          <p class="entry__lead">下のフォームからお申し込みください。</p>
           <ul class="entry__rules">
             <li>必ず<strong>所属チームの許可</strong>をとってからお申し込みください。</li>
             <li>駐車場の台数に限りがあります。<strong>駐車場を使うかどうか・台数</strong>をお間違えのないようご記入ください。</li>
             <li>申込締切：<strong data-bind="deadlineLabel"></strong></li>
+            <li>参加は<strong>先着順</strong>です。参加者が多い場合は、申込締切を待たずに受付を終了することがあります。</li>
+            <li>お申し込み後、<strong>3日以内</strong>にInstagramのDMで申込完了のご連絡をします。<br><span class="entry__sub">※連絡が来ない場合は、お手数ですがDMをいただけますと幸いです。</span></li>
           </ul>
           <p class="entry__closed" id="entry-closed" hidden></p>
         </div>
@@ -718,6 +733,7 @@ img { max-width: 100%; }
               <label class="check"><input type="checkbox" name="agree" value="室内用の一輪車" required><span>一輪車は室内用のものを使います</span></label>
               <label class="check"><input type="checkbox" name="agree" value="保険は各自" required><span>保険は各自で加入します</span></label>
               <label class="check"><input type="checkbox" name="agree" value="持ち物" required><span>雑巾・靴袋・昼食を持参します</span></label>
+              <label class="check"><input type="checkbox" name="agreeVenue" value="会場利用のお願い" required><span><a href="#venue-rules" class="link">会場利用のお願い</a>を確認しました</span></label>
             </fieldset>
 
             <fieldset class="fgroup">
@@ -737,7 +753,7 @@ img { max-width: 100%; }
             <p class="fdone__icon">🎉</p>
             <h3 class="fdone__title">お申し込みを受け付けました</h3>
             <p>受付番号：<strong id="done-id"></strong></p>
-            <p class="fdone__note">この画面をスクリーンショットして、控えとして保存してください。</p>
+            <p class="fdone__note">3日以内に、InstagramのDMで申込完了のご連絡をします。<br>※連絡が来ない場合は、お手数ですがDMをいただけますと幸いです。<br>この画面をスクリーンショットして、控えとして保存してください。</p>
             <dl class="fdone__summary" id="done-summary"></dl>
           </div>
         </div>
@@ -785,7 +801,7 @@ const EVENT = {
   venue: "宮野木スポーツセンター",
   venueMapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%AE%AE%E9%87%8E%E6%9C%A8%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%84%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
   target: "一輪車競技に取り組んでいるすべての方",
-  capacity: "30〜40名",
+  capacity: "30〜40名（先着順）",
   fee: "4,000円",
   deadline: "2027-01-17",             // 申込締切日（この日の23:59まで受付）
   deadlineLabel: "2027年1月17日（日）",
@@ -850,7 +866,7 @@ const EVENT = {
      ※ 公開ページなので、選手名はチーム名＋イニシャルなどにするのがおすすめ */
   categories: {
     published: false,
-    note: "申込締切後に、カテゴリーと出走順をこちらで公開します。",
+    note: "申込締切後に、カテゴリーと人数をこちらで公開します。",
     list: [
       {
         name: "〇〜〇歳の部",
@@ -1148,8 +1164,10 @@ const EVENT = {
     }
 
     const agrees = [...form.querySelectorAll('input[name="agree"]')];
-    const agreeBad = agrees.some((c) => !c.checked);
-    agrees.forEach((c) => mark(c.closest(".check"), !c.checked));
+    const venue = form.querySelector('input[name="agreeVenue"]');
+    const allChecks = agrees.concat(venue ? [venue] : []);
+    const agreeBad = allChecks.some((c) => !c.checked);
+    allChecks.forEach((c) => mark(c.closest(".check"), !c.checked));
     if (agreeBad) errors.push("確認事項にすべてチェックしてください。");
 
     return {
@@ -1161,6 +1179,7 @@ const EVENT = {
         parking,
         cars,
         agreements: agrees.map((c) => c.value),
+        venueRules: venue ? venue.checked : false,
         message: form.message.value.trim(),
         website: form.website.value,
       },
