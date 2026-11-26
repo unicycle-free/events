@@ -495,6 +495,10 @@ img { max-width: 100%; }
 
 .entry__sub { display: inline-block; margin-top: 4px; font-size: .92em; }
 
+.ul { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+.td-note { display: inline-block; margin-top: 4px; font-size: .88rem; color: var(--muted); }
+
 </style>
 </head>
 <body>
@@ -592,8 +596,8 @@ img { max-width: 100%; }
           <tr><th>対象</th><td data-bind="target"></td></tr>
           <tr><th>定員</th><td data-bind="capacity"></td></tr>
           <tr><th>参加費</th><td data-bind="fee"></td></tr>
-          <tr><th>申込締切</th><td data-bind="deadlineLabel"></td></tr>
-          <tr><th>カテゴリー</th><td>学年ではなく<strong>年齢ごと</strong>に分けます。<br>低学年から競技を開始します。</td></tr>
+          <tr><th>申込締切</th><td><span data-bind="deadlineLabel"></span><br><span class="td-note">※参加は<strong>先着順</strong>です。参加者が多い場合は、申込締切を待たずに受付を終了することがあります。</span></td></tr>
+          <tr><th>カテゴリー</th><td>学年ではなく<strong>年齢ごと</strong>に分けます。<br>年齢の低いカテゴリーから競技を開始します。</td></tr>
           <tr><th>決勝</th><td>年齢別の上位の方と大人が混ざって競技します。</td></tr>
         </table>
       </div>
@@ -626,7 +630,7 @@ img { max-width: 100%; }
         <h2 class="heading"><span class="heading__en">ITEMS</span>持ち物</h2>
         <ul class="items">
           <li><span class="items__icon">🛞</span><div><strong>一輪車・競技に必要なもの</strong><p>一輪車は必ず<b>室内用</b>のものをお願いします。万が一施設に傷をつけてしまった場合は、原状回復が必要です。</p></div></li>
-          <li><span class="items__icon">🧽</span><div><strong>雑巾</strong><p>最後にみんなで掃除をします。<br>来た時よりも綺麗にしましょう！<br>今後もイベントを行うためにもご協力お願いします。</p></div></li>
+          <li><span class="items__icon">🧽</span><div><strong>雑巾</strong><p>最後にみんなで掃除をします。<br>今後もこの会場でイベントを行うためにもご協力お願いします。</p></div></li>
           <li><span class="items__icon">👟</span><div><strong>靴を入れる袋</strong><p>下駄箱は利用できません。</p></div></li>
           <li><span class="items__icon">🍙</span><div><strong>昼食・飲み物</strong><p>食事はフロアでのみ可能です。<br>通路などでの飲食は禁止です。</p></div></li>
         </ul>
@@ -643,16 +647,16 @@ img { max-width: 100%; }
         </ul>
 
         <h3 class="subheading" id="venue-rules">会場利用のお願い</h3>
-        <p class="note-lead">今後も定期的に開催できるよう、施設をきれいに使うことにご協力ください。</p>
+        <p class="note-lead"><span class="ul">今後も定期的に開催できるよう、施設をきれいに使うことにご協力ください。</span></p>
         <ul class="list">
-          <li>次の団体の利用があるため、終了後は速やかにご退出ください（<strong>16:45完全撤収</strong>）。</li>
+          <li><span class="ul">次の団体の利用があるため、終了後は速やかにご退出ください（<strong>16:45完全撤収</strong>）。</span></li>
           <li>施設に傷をつけてしまった場合や、傷を見つけた場合は運営までお知らせください。</li>
           <li>下駄箱は利用できません。靴を持って施設にお入りください。</li>
           <li>食事はフロアでのみ可能です。</li>
           <li>2階ギャラリーは使用できません。</li>
           <li>ほかの利用者もいるため、通路を塞ぐなどの迷惑になる行為はおやめください。</li>
           <li>施設内および施設周辺は禁煙です。</li>
-          <li>近隣住民の方の迷惑にならないよう、駐車場や施設の外では静かにお過ごしください。</li>
+          <li><span class="ul">近隣住民の方の迷惑にならないよう、駐車場や施設の外では静かにお過ごしください。</span></li>
           <li>駐車場には限りがあるため、近隣の駐車場をご利用いただく場合があります。あらかじめご了承ください。</li>
         </ul>
       </div>
@@ -676,8 +680,6 @@ img { max-width: 100%; }
           <ul class="entry__rules">
             <li>必ず<strong>所属チームの許可</strong>をとってからお申し込みください。</li>
             <li>駐車場の台数に限りがあります。<strong>駐車場を使うかどうか・台数</strong>をお間違えのないようご記入ください。</li>
-            <li>申込締切：<strong data-bind="deadlineLabel"></strong></li>
-            <li>参加は<strong>先着順</strong>です。参加者が多い場合は、申込締切を待たずに受付を終了することがあります。</li>
             <li>お申し込み後、<strong>3日以内</strong>にInstagramのDMで申込完了のご連絡をします。<br><span class="entry__sub">※連絡が来ない場合は、お手数ですがDMをいただけますと幸いです。</span></li>
           </ul>
           <p class="entry__closed" id="entry-closed" hidden></p>
@@ -722,7 +724,7 @@ img { max-width: 100%; }
                 <span class="field__label">使う台数<em>必須</em></span>
                 <select name="cars">
                   <option value="">選んでください</option>
-                  <option value="1">1台</option><option value="2">2台</option><option value="3">3台</option><option value="4">4台</option><option value="5">5台</option>
+                  <option value="1">1台</option><option value="2">2台</option><option value="3">3台</option>
                 </select>
               </label>
             </fieldset>
@@ -752,7 +754,6 @@ img { max-width: 100%; }
           <div class="fdone" id="form-done" hidden>
             <p class="fdone__icon">🎉</p>
             <h3 class="fdone__title">お申し込みを受け付けました</h3>
-            <p>受付番号：<strong id="done-id"></strong></p>
             <p class="fdone__note">3日以内に、InstagramのDMで申込完了のご連絡をします。<br>※連絡が来ない場合は、お手数ですがDMをいただけますと幸いです。<br>この画面をスクリーンショットして、控えとして保存してください。</p>
             <dl class="fdone__summary" id="done-summary"></dl>
           </div>
@@ -1238,7 +1239,6 @@ const EVENT = {
   function showDone(id, d) {
     form.hidden = true;
     $("form-notice").hidden = true;
-    $("done-id").textContent = id;
     const dl = $("done-summary");
     const rows = [
       ["チーム名", d.teamName],
