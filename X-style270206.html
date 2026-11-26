@@ -289,7 +289,7 @@ img { max-width: 100%; }
 .contact .heading__en { text-align: center; }
 
 /* ===== フッター ===== */
-.footer { background: var(--navy); color: var(--white); text-align: center; padding: 40px 20px; }
+.footer { background: var(--navy); color: var(--white); text-align: center; padding: 40px 20px 110px; }
 .footer p { margin: 0; }
 .footer__brand { font-family: var(--en); letter-spacing: .2em; text-transform: uppercase; }
 .footer__tagline { color: var(--accent-2); font-size: .85rem; margin-top: 4px !important; }
@@ -526,6 +526,7 @@ img { max-width: 100%; }
         <span class="hero__countdown" id="countdown"></span>
       </div>
 
+      <a href="#entry" class="btn btn--primary" id="hero-cta">参加を申し込む</a>
     </div>
   </header>
 
@@ -784,6 +785,9 @@ img { max-width: 100%; }
   </footer>
 
 
+  <!-- スマホ用 固定の申込ボタン -->
+  <a href="#entry" class="fixed-cta is-hidden" id="fixed-cta">参加を申し込む</a>
+
   <script>
 /* =========================================================
    ★ 更新するのはこのファイルだけでOKです ★
@@ -935,6 +939,28 @@ const EVENT = {
     const d = Math.round((eventDay - today) / DAY);
     if (d > 0) cd.textContent = `開催まであと ${d} 日`;
     else if (d === 0) cd.textContent = "本日開催！";
+  }
+
+  /* --- 申込ボタン（受付中・受付開始前だけ表示） --- */
+  const heroCta = $("hero-cta");
+  if (heroCta && (status === "closed" || status === "full")) heroCta.hidden = true;
+
+  /* --- スマホ用 固定の申込ボタン：トップと申込フォームが見えていないときだけ出す --- */
+  const fixed = $("fixed-cta");
+  if (fixed) {
+    if (status === "closed" || status === "full") {
+      fixed.hidden = true;
+    } else if ("IntersectionObserver" in window) {
+      const visible = new Set();
+      const io = new IntersectionObserver((ents) => {
+        ents.forEach((en) => (en.isIntersecting ? visible.add(en.target) : visible.delete(en.target)));
+        fixed.classList.toggle("is-hidden", visible.size > 0);
+      });
+      io.observe($("entry"));
+      io.observe(document.querySelector(".hero"));
+    } else {
+      fixed.classList.remove("is-hidden");
+    }
   }
 
   /* --- お知らせ --- */
