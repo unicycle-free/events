@@ -1016,6 +1016,23 @@ const EVENT = {
     }
   }
 
+  /* --- ページ内リンク：URLに #〇〇 を付けずにスクロールする --- */
+  // URLに #entry などが付いたまま開かれても、読み込み直しても、トップから表示する
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) {
+    history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0);
+    window.addEventListener("load", () => window.scrollTo(0, 0));
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const target = document.getElementById(a.getAttribute("href").slice(1));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
   /* --- お知らせ --- */
   const news = $("news-list");
   if (!E.notices.length) {
