@@ -499,6 +499,19 @@ img { max-width: 100%; }
 
 .td-note { display: inline-block; margin-top: 4px; font-size: .88rem; color: var(--muted); }
 
+/* ===== 受付開始前のカウントダウン ===== */
+.fnotice { text-align: center; }
+.fnotice p { margin: 0; }
+.fnotice__label { font-weight: 700; color: var(--muted); }
+.fnotice__timer { margin: 6px 0 4px !important; color: var(--navy); line-height: 1.2; }
+.fnotice__timer:empty { display: none; }
+.fnotice__timer .tnum { font-family: var(--en); font-size: 2rem; font-weight: 700; color: var(--accent); }
+.fnotice__timer .tunit { font-size: .85rem; font-weight: 700; margin: 0 6px 0 2px; }
+.fnotice__date { font-size: .9rem; font-weight: 700; color: var(--navy); }
+.fnotice__date:empty { display: none; }
+#entry-form.is-locked { opacity: .45; pointer-events: none; user-select: none; }
+#entry-form.is-locked .btn--submit { opacity: 1; }
+
 </style>
 </head>
 <body>
@@ -688,7 +701,11 @@ img { max-width: 100%; }
 
         <!-- 申込フォーム -->
         <div class="fcard" id="entry-form-wrap">
-          <p class="fnotice" id="form-notice" hidden>受付開始前のため、まだ送信できません。</p>
+          <div class="fnotice" id="form-notice" hidden>
+            <p class="fnotice__label" id="form-notice-label">受付開始前のため、まだ送信できません。</p>
+            <p class="fnotice__timer" id="form-timer"></p>
+            <p class="fnotice__date" id="form-start"></p>
+          </div>
 
           <form id="entry-form" novalidate>
             <fieldset class="fgroup">
@@ -820,6 +837,12 @@ const EVENT = {
      "closed" … 受付終了                                     */
   entryStatus: "auto",
 
+  /* ---------- 受付開始の日時 ----------
+     この日時までは申込フォームに入力できず、受付開始までのカウントダウンを表示します
+     （時間になると自動で受付中に切り替わります）。すぐに受付を始めるなら "" にする */
+  entryStart: "2026-12-12T12:00:00+09:00",
+  entryStartLabel: "2026年12月12日（土）12:00",
+
   /* ---------- 申込フォームの送信先 ----------
      Apps Script の「ウェブアプリ」のURL（https://script.google.com/macros/s/…/exec）
      設定のしかたは README.md を見てください                    */
@@ -913,11 +936,27 @@ const EVENT = {
   let status = E.entryStatus;
   if (status === "auto") {
     if (now > deadlineEnd) status = "closed";
-    else status = E.formEndpoint ? "open" : "soon";
+    else if (!E.formEndpoint) status = "soon";
+    else if (E.entryStart && now < new Date(E.entryStart)) status = "soon";
+    else status = "open";
   }
   window.ENTRY_STATUS = status;
+
+  /* 受付開始までのカウントダウン（トップと申込フォームの2か所） */
+  const startAt = E.entryStart ? new Date(E.entryStart) : null;
+  const counting = status === "soon" && startAt && now < startAt;
+  window.ENTRY_COUNTING = counting;
+  function remainText(ms, html) {
+    const t = Math.max(0, Math.floor(ms / 1000));
+    const d = Math.floor(t / 86400), h = Math.floor((t % 86400) / 3600);
+    const mi = Math.floor((t % 3600) / 60), se = t % 60;
+    const p = (n) => String(n).padStart(2, "0");
+    if (!html) return (d > 0 ? d + "日 " : "") + p(h) + ":" + p(mi) + ":" + p(se);
+    const u = (n, unit) => `<span class="tnum">${n}</span><span class="tunit">${unit}</span>`;
+    return (d > 0 ? u(d, "日") : "") + u(p(h), "時間") + u(p(mi), "分") + u(p(se), "秒");
+  }
   const STATUS = {
-    soon:   { label: "まもなく受付開始", cls: "badge--soon" },
+    soon:   { label: counting ? (E.entryStartLabel || "") + " 受付開始" : "まもなく受付開始", cls: "badge--soon" },
     open:   { label: "参加者 募集中！", cls: "badge--open" },
     full:   { label: "定員に達しました", cls: "badge--closed" },
     closed: { label: "受付は終了しました", cls: "badge--closed" },
@@ -932,7 +971,21 @@ const EVENT = {
   const eventDay = new Date(E.date + "T00:00:00+09:00");
   const dlDay = new Date(E.deadline + "T00:00:00+09:00");
   const cd = $("countdown");
-  if (status === "open") {
+  if (counting) {
+    const formTimer = $("form-timer");
+    const tick = () => {
+      const left = startAt - new Date();
+      if (left <= 0) {
+        clearInterval(timerId);
+        location.reload();
+        return;
+      }
+      cd.textContent = "受付開始まで あと " + remainText(left, false);
+      if (formTimer) formTimer.innerHTML = remainText(left, true);
+    };
+    const timerId = setInterval(tick, 1000);
+    tick();
+  } else if (status === "open") {
     const d = Math.round((dlDay - today) / DAY);
     cd.textContent = d === 0 ? "本日締切！" : `締切まであと ${d} 日`;
   } else {
@@ -1099,6 +1152,10 @@ const EVENT = {
     $("form-notice").hidden = false;
     submitBtn.disabled = true;
     submitBtn.textContent = "受付開始までお待ちください";
+    if (window.ENTRY_COUNTING) {
+      $("form-notice-label").textContent = "受付開始まで";
+      $("form-start").textContent = (E.entryStartLabel || "") + " から申し込めます";
+    }
   }
 
   /* --- 選手の行 --- */
@@ -1140,6 +1197,12 @@ const EVENT = {
 
   addBtn.addEventListener("click", () => addPlayer(true));
   addPlayer(false);
+
+  /* 受付開始前は入力できないようにする */
+  if (status !== "open") {
+    form.classList.add("is-locked");
+    form.querySelectorAll("input, select, textarea, button").forEach((el) => (el.disabled = true));
+  }
 
   /* --- 駐車場の台数 --- */
   const carsField = $("cars-field");
