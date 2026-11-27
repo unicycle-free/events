@@ -512,6 +512,18 @@ img { max-width: 100%; }
 #entry-form.is-locked { opacity: .45; pointer-events: none; user-select: none; }
 #entry-form.is-locked .btn--submit { opacity: 1; }
 
+/* ===== 審査のルール ===== */
+.judge-rules { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; }
+.judge-rules li {
+  position: relative;
+  background: var(--navy-2);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--white);
+}
+
 </style>
 </head>
 <body>
@@ -563,24 +575,28 @@ img { max-width: 100%; }
         </p>
         <p class="about__note">※ 今回の持ち時間は1人1分の予定です。参加人数によって前後します。</p>
 
-        <h3 class="about__sub">評価の3つのポイント</h3>
+        <h3 class="about__sub">審査基準について</h3>
         <div class="cards">
           <div class="card">
             <p class="card__num">01</p>
-            <h3 class="card__title">技の難易度</h3>
-            <p>披露した技の一つひとつが、どれだけ難しいかを比べます。</p>
+            <h3 class="card__title">技単体の評価</h3>
+            <p>披露した技の一つひとつが、どれだけ難しいかを見ます。</p>
           </div>
           <div class="card">
             <p class="card__num">02</p>
-            <h3 class="card__title">全体の難易度</h3>
-            <p>大技1つだけでなく、持ち時間全体でどれだけ難しい技を見せられたかも比べます。</p>
+            <h3 class="card__title">持ち時間全体の評価</h3>
+            <p>大技1つだけでなく、持ち時間全体でどれだけ難しい技を見せられたかを見ます。</p>
           </div>
           <div class="card">
             <p class="card__num">03</p>
-            <h3 class="card__title">技の完成度</h3>
-            <p>同じ技でも、スムーズできれいに決めたほうが「より難しい」と評価されます。</p>
+            <h3 class="card__title">完成度</h3>
+            <p>同じ技でも、スムーズできれいに決めたほうが高く評価されます。</p>
           </div>
         </div>
+        <ul class="judge-rules">
+          <li><strong>落車した技はカウントしません。</strong></li>
+          <li><strong>審査は2人1組で行います。</strong></li>
+        </ul>
 
         <div class="judgebox">
           <p class="judgebox__label">今回の大会では</p>
