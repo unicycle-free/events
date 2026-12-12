@@ -729,6 +729,7 @@ img { max-width: 100%; }
               <label class="field">
                 <span class="field__label">チーム名<em>必須</em></span>
                 <input type="text" name="teamName" maxlength="50" required autocomplete="organization">
+                <span class="field__help">個人で参加する場合は「個人」と入力してください。</span>
               </label>
               <label class="field">
                 <span class="field__label">InstagramのアカウントID<em>必須</em></span>
@@ -1368,7 +1369,6 @@ const EVENT = {
       ["参加人数", d.players.length + "名"],
       ["参加選手", d.players.map((p) => `${p.name}（${p.kana}）${p.age >= 19 ? "19歳以上" : p.age + "歳"}`).join("\n")],
       ["駐車場", d.parking === "使う" ? `使う（${d.cars}台）` : "使わない"],
-      ["参加費", (d.players.length * Number(String(E.fee).replace(/\D/g, ""))).toLocaleString() + "円"],
     ];
     if (d.message) rows.push(["質問・連絡事項", d.message]);
     rows.forEach(([k, v]) => {
