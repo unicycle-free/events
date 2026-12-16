@@ -527,6 +527,36 @@ img { max-width: 100%; }
 .hero__ig { margin: -8px 0 24px; font-size: .95rem; }
 .hero__ig a { color: var(--accent-2); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
+/* ===== 参加者の声 ===== */
+.voice { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) { .voice { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); align-items: stretch; } }
+.voice__stat {
+  background: linear-gradient(135deg, var(--accent), #e8381a);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex; flex-direction: column; justify-content: center; text-align: center;
+}
+.voice__stat p { margin: 0; }
+.voice__num { font-weight: 900; font-size: 1.3rem; line-height: 1.1; }
+.voice__num span { font-family: var(--en); font-size: 4rem; }
+.voice__label { font-weight: 700; margin-top: 6px !important; }
+.voice__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.voice__item {
+  position: relative;
+  background: var(--gray);
+  border-radius: var(--radius);
+  padding: 20px 20px 20px 52px;
+  font-weight: 500;
+}
+.voice__item::before {
+  content: "“";
+  position: absolute; left: 16px; top: 6px;
+  font-family: var(--en); font-size: 3rem; line-height: 1; color: var(--accent);
+}
+
+.voice__lead { margin: -16px 0 24px; }
+
 </style>
 </head>
 <body>
@@ -600,6 +630,24 @@ img { max-width: 100%; }
           <p class="judgebox__label">今回のイベントでは</p>
           <p class="judgebox__title">審査員は、参加する選手のみんな！</p>
           <p>ほかの選手の技の披露を見て「どちらが難しいか」を考えることも、考える力を育む大切な時間です。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 前回の参加者の声 ===== -->
+    <section class="section" id="voice">
+      <div class="container">
+        <h2 class="heading"><span class="heading__en">VOICE</span>10月のイベントに参加した方の声</h2>
+        <p class="voice__lead">プチイベントでX-styleに取り組みました。</p>
+        <div class="voice">
+          <div class="voice__stat">
+            <p class="voice__num"><span>85</span>%以上</p>
+            <p class="voice__label">が「特に良かった」と回答</p>
+          </div>
+          <ul class="voice__list">
+            <li class="voice__item">子どもが考えて、一輪車に乗っているところが見られて良かった。</li>
+            <li class="voice__item">イベント後、技のレベルが向上した。</li>
+          </ul>
         </div>
       </div>
     </section>
