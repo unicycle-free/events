@@ -557,6 +557,14 @@ img { max-width: 100%; }
 
 .voice__lead { margin: -16px 0 24px; }
 
+/* お知らせの文字は黒 */
+.news__text, .news a.news__text { color: var(--text); font-weight: 500; }
+.news a.news__text { text-decoration: underline; text-underline-offset: 3px; }
+.news__date { color: var(--text); }
+
+.voice__cta { margin: 28px 0 0; text-align: center; font-weight: 900; font-size: 1.15rem; line-height: 1.7; color: var(--navy); }
+.voice__cta span { display: inline-block; }
+
 </style>
 </head>
 <body>
@@ -649,6 +657,7 @@ img { max-width: 100%; }
             <li class="voice__item">イベント後、技のレベルが向上した。</li>
           </ul>
         </div>
+        <p class="voice__cta"><span>今回は、国際大会の種目</span><span>「X-style」に1人ずつ挑戦！</span><br><span>自分で考えて、</span><span>技を磨く1日にしませんか？</span></p>
       </div>
     </section>
 
@@ -909,6 +918,8 @@ const EVENT = {
 
   /* ---------- お知らせ（新しいものを上に追加） ---------- */
   notices: [
+    { date: "2026.12.16", text: "参考動画「世界大会inオーストリア　予選1分」を追加しました。", link: "#movie" },
+    { date: "2026.12.12", text: "申込の受付を開始しました！", link: "#entry" },
     { date: "2026.11.28", text: "参加者の募集を開始しました！" },
     // { date: "2027.01.20", text: "出走順を公開しました。", link: "#categories" },
   ],
