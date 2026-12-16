@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>X-style event 2027.2.6 | unicycle free</title>
-  <meta name="description" content="国際大会の種目「X-style」に挑戦できる一輪車イベント。2027年2月6日（土）宮野木スポーツセンターで開催。審査員は参加選手のみなさんです。">
+  <meta name="description" content="国際大会の種目「X-style」に挑戦できる一輪車イベント。2027年2月6日（土）開催。審査員は参加選手のみなさんです。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="X-style event 2027.2.6 | unicycle free">
-  <meta property="og:description" content="国際大会の種目「X-style」に挑戦できる一輪車イベント。2027年2月6日（土）宮野木スポーツセンターで開催。">
+  <meta property="og:description" content="国際大会の種目「X-style」に挑戦できる一輪車イベント。2027年2月6日（土）開催。">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -524,14 +524,12 @@ img { max-width: 100%; }
   color: var(--white);
 }
 
+.hero__ig { margin: -8px 0 24px; font-size: .95rem; }
+.hero__ig a { color: var(--accent-2); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
 </style>
 </head>
 <body>
-
-  <!-- ===== 閲覧についての注意 ===== -->
-  <div class="notice-bar" role="note">
-    <p>このアカウントのフォロワーのみ閲覧可能です。<br class="sp-only">共有は禁止です。</p>
-  </div>
 
   <!-- ===== HERO ===== -->
   <header class="hero">
@@ -543,8 +541,8 @@ img { max-width: 100%; }
 
       <dl class="hero__info">
         <div><dt>DATE</dt><dd data-bind="dateLabel"></dd></div>
-        <div><dt>PLACE</dt><dd data-bind="venue"></dd></div>
       </dl>
+      <p class="hero__ig">開催場所・イベントの概要は<a class="ig-link" target="_blank" rel="noopener">Instagram</a>でお知らせしています。</p>
 
       <div class="hero__status" id="status-box">
         <span class="badge" id="status-badge"></span>
@@ -599,7 +597,7 @@ img { max-width: 100%; }
         </ul>
 
         <div class="judgebox">
-          <p class="judgebox__label">今回の大会では</p>
+          <p class="judgebox__label">今回のイベントでは</p>
           <p class="judgebox__title">審査員は、参加する選手のみんな！</p>
           <p>ほかの選手の技の披露を見て「どちらが難しいか」を考えることも、考える力を育む大切な時間です。</p>
         </div>
@@ -612,24 +610,6 @@ img { max-width: 100%; }
         <h2 class="heading"><span class="heading__en">MOVIE</span>参考動画</h2>
         <p class="movie__lead" id="movie-lead"></p>
         <div class="movies" id="movie-list"></div>
-      </div>
-    </section>
-
-    <!-- ===== 開催概要 ===== -->
-    <section class="section" id="outline">
-      <div class="container">
-        <h2 class="heading"><span class="heading__en">OUTLINE</span>開催概要</h2>
-        <table class="table">
-          <tr><th>イベント名</th><td>X-style event</td></tr>
-          <tr><th>開催日</th><td data-bind="dateLabel"></td></tr>
-          <tr><th>会場</th><td><span data-bind="venue"></span><br><a id="map-link" class="link" target="_blank" rel="noopener">地図を見る →</a></td></tr>
-          <tr><th>対象</th><td data-bind="target"></td></tr>
-          <tr><th>定員</th><td data-bind="capacity"></td></tr>
-          <tr><th>参加費</th><td data-bind="fee"></td></tr>
-          <tr><th>申込締切</th><td><span data-bind="deadlineLabel"></span><br><span class="td-note">※参加は<strong>先着順</strong>です。参加者が多い場合は、申込締切を待たずに受付を終了することがあります。</span></td></tr>
-          <tr><th>カテゴリー</th><td>学年ではなく<strong>年齢ごと</strong>に分けます。<br>年齢の低いカテゴリーから競技を開始します。</td></tr>
-          <tr><th>決勝</th><td>年齢別の上位の方と大人が混ざって競技します。</td></tr>
-        </table>
       </div>
     </section>
 
@@ -837,8 +817,6 @@ const EVENT = {
   title: "X-style event",
   date: "2027-02-06",                 // 開催日（カウントダウン用）
   dateLabel: "2027年2月6日（土）",
-  venue: "宮野木スポーツセンター",
-  venueMapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%AE%AE%E9%87%8E%E6%9C%A8%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%84%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
   target: "一輪車競技に取り組んでいるすべての方",
   capacity: "30〜40名（先着順）",
   fee: "4,000円",
@@ -875,7 +853,8 @@ const EVENT = {
   videos: {
     lead: "X-styleがどんな種目か、動画でイメージしてみてください。",
     list: [
-      { youtube: "Rrpgd5oIKwI", caption: "X-style 技の披露の例" },
+      { youtube: "Rrpgd5oIKwI", caption: "X-style 技の披露の例①" },
+      { src: "video/xstyle-sample.mp4", poster: "video/xstyle-sample.jpg", caption: "X-style 技の披露の例②" },
       // { src: "video/reference.mp4", poster: "", caption: "〇〇の技の披露" },
     ],
   },
@@ -944,8 +923,8 @@ const EVENT = {
     const v = E[n.dataset.bind];
     if (v != null) n.textContent = v;
   });
-  $("map-link").href = E.venueMapUrl;
   $("ig-link").href = E.instagramUrl;
+  document.querySelectorAll(".ig-link").forEach((a) => (a.href = E.instagramUrl));
 
   /* --- 申し込み状態 --- */
   const now = new Date();
